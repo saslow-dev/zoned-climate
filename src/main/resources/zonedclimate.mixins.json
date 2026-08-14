@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "zoned.climate.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"MultiNoiseBiomeSourceMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
