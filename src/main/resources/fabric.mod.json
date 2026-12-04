@@ -1,14 +1,14 @@
 {
 	"schemaVersion": 1,
 	"id": "zonedclimate",
-	"version": "${version}",
+	"version": "0.0.2+26.2",
 	"name": "ZonedClimate",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Mod that adds climate zones",
 	"authors": [
-		"Me!"
+		"sasl"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
+		"homepage": "https://modrinth.com/mod/zonedclimate",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"zoned.climate.ZonedClimate"
+		],
+		"modmenu": [
+			"zoned.climate.client.ZonedClimateModMenu"
 		]
 	},
 	"mixins": [
@@ -27,5 +30,8 @@
 		"minecraft": "~26.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"moderner_beta": "5.0.0"
 	}
 }

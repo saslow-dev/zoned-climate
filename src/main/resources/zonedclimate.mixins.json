@@ -1,14 +1,21 @@
 {
-	"required": true,
-	"package": "zoned.climate.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"MultiNoiseBiomeSourceMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "zoned.climate.mixin",
+  "plugin": "zoned.climate.mixin.ZonedClimateMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MultiNoiseBiomeSourceMixin",
+    "modernerbeta.BetaClimateSamplerMixin",
+    "modernerbeta.BetaClimateSamplerSkyMixin",
+    "modernerbeta.BiomeProviderBetaFractalMixin",
+    "modernerbeta.BiomeProviderFractalMixin",
+    "modernerbeta.PEClimateSamplerMixin",
+    "modernerbeta.VoronoiClimateSamplerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }
