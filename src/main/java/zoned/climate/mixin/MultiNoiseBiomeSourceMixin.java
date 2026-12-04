@@ -5,7 +5,8 @@ import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import zoned.climate.worldgen.CustomTemperatureNoise;
+import zoned.climate.config.ZonedClimateConfig;
+import zoned.climate.worldgen.TemperatureMixer;
 
 @Mixin(MultiNoiseBiomeSource.class)
 public class MultiNoiseBiomeSourceMixin {
@@ -23,16 +24,15 @@ public class MultiNoiseBiomeSourceMixin {
             int quartY,
             int quartZ
     ) {
-        Climate.TargetPoint original =
-                sampler.sample(
-                        quartX,
-                        quartY,
-                        quartZ
-                );
+        Climate.TargetPoint original = sampler.sample(quartX, quartY, quartZ);
+
+        if (!ZonedClimateConfig.get().isEnabled()) {
+            return original;
+        }
 
         return new Climate.TargetPoint(
                 Climate.quantizeCoord(
-                        CustomTemperatureNoise.sample(
+                        TemperatureMixer.sample(
                                 quartX,
                                 quartY,
                                 quartZ,

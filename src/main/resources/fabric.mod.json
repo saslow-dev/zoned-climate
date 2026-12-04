@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"zoned.climate.ZonedClimate"
+		],
+		"modmenu": [
+			"zoned.climate.client.ZonedClimateModMenu"
 		]
 	},
 	"mixins": [
@@ -27,5 +30,8 @@
 		"minecraft": "~26.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"moderner_beta": "5.0.0"
 	}
 }
